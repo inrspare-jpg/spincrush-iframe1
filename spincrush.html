@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spin Crush - Premium Gaming Platform</title>
+    <style>
+        @keyframes rotate {
+            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0; transform: scale(0.7); }
+            50% { opacity: 0.8; transform: scale(1.3); }
+            100% { opacity: 0; transform: scale(0.7); }
+        }
+        
+        @keyframes pulseScale {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-280px * 4 - 10px * 4)); }
+        }
+        
+        @keyframes beamRotation {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        @keyframes pulseGlow {
+            0% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.9); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+        }
+        
+        .card-section {
+            padding: 2em 1em;
+            background: #f5f5f5;
+            margin: 0.5em auto;
+            border-radius: 15px;
+            max-width: 1200px;
+            overflow: hidden;
+        }
+        
+        .section-header {
+            text-align: center;
+            padding: 2vh 2em;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .card-scroll-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            padding: 10px 0;
+        }
+        
+        .card-scroll-track {
+            display: flex;
+            gap: 10px;
+            width: max-content;
+            animation: scroll 30s linear infinite;
+            padding: 10px 5px;
+            will-change: transform;
+        }
+        
+        .scroll-card {
+            flex: 0 0 280px;
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        @media (max-width: 768px) {
+            @keyframes scroll {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(calc(-240px * 4 - 10px * 4)); }
+            }
+            
+            .scroll-card {
+                flex: 0 0 240px;
+            }
+        }
+        
+        a[style*="background: linear-gradient(135deg, #22ffaa 0%, #00cc66 50%, #007733 100%)"]:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 255, 100, 0.6);
+            background: linear-gradient(135deg, #00ff99 0%, #00dd77 50%, #00bb55 100%) !important;
+        }
+        
+        .scroll-card:hover {
+            transform: translateY(-5px) !important;
+        }
+    </style>
+</head>
+<body style="font-family: 'Poppins', sans-serif; margin: 0; padding: 0; background-color: #f1f1f1; color: #333;">
+    <div style="margin: 0; padding: 2em 0; background: linear-gradient(to bottom, #111, #333); text-align: center; position: relative; overflow: hidden;">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; height: 100%; pointer-events: none;">
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(0deg); width: 4px; height: 100vh; background: linear-gradient(to bottom, rgba(0,255,100,0) 0%, rgba(0,255,100,0.8) 15%, rgba(0,255,100,0.5) 50%, rgba(0,255,100,0) 100%); animation: beamRotation 8s infinite linear;"></div>
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg); width: 4px; height: 100vh; background: linear-gradient(to bottom, rgba(0,255,100,0) 0%, rgba(0,255,100,0.8) 15%, rgba(0,255,100,0.5) 50%, rgba(0,255,100,0) 100%); animation: beamRotation 8s infinite linear reverse;"></div>
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(90deg); width: 4px; height: 100vh; background: linear-gradient(to bottom, rgba(0,255,100,0) 0%, rgba(0,255,100,0.8) 15%, rgba(0,255,100,0.5) 50%, rgba(0,255,100,0) 100%); animation: beamRotation 8s infinite linear;"></div>
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(135deg); width: 4px; height: 100vh; background: linear-gradient(to bottom, rgba(0,255,100,0) 0%, rgba(0,255,100,0.8) 15%, rgba(0,255,100,0.5) 50%, rgba(0,255,100,0) 100%); animation: beamRotation 8s infinite linear reverse;"></div>
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, rgba(0,255,100,0.8) 0%, rgba(0,255,100,0.4) 50%, rgba(0,255,100,0) 70%); filter: blur(15px); animation: pulseGlow 2s infinite alternate;"></div>
+        </div>
+        
+        <div style="perspective: 1000px; width: 220px; height: 220px; margin: 0 auto 1em; position: relative; animation: pulseScale 3s infinite ease-in-out; z-index: 2;">
+            <div style="width: 100%; height: 100%; position: relative; transform-style: preserve-3d; animation: rotate 15s infinite linear;">
+                <div style="position: absolute; width: 220px; height: 220px; background: transparent; border-radius: 15px; display: flex; justify-content: center; align-items: center; overflow: hidden; transform: rotateY(0deg) translateZ(110px);">
+                    <img src="https://s3-eu-west-1.amazonaws.com/tpd/logos/67dbd5960f826214bb5a8a1d/0x0.png" alt="Spin Crush Logo" style="width: 100%; height: 100%; object-fit: contain; animation: logoPulse 3s infinite ease-in-out; filter: drop-shadow(0 0 10px rgba(0, 255, 100, 0.7));">
+                </div>
+                <div style="position: absolute; width: 220px; height: 220px; background: transparent; border-radius: 15px; display: flex; justify-content: center; align-items: center; overflow: hidden; transform: rotateY(180deg) translateZ(110px);">
+                    <img src="https://s3-eu-west-1.amazonaws.com/tpd/logos/67dbd5960f826214bb5a8a1d/0x0.png" alt="Spin Crush Logo" style="width: 100%; height: 100%; object-fit: contain; animation: logoPulse 3s infinite ease-in-out; filter: drop-shadow(0 0 10px rgba(0, 255, 100, 0.7));">
+                </div>
+                <div style="position: absolute; width: 220px; height: 220px; background: transparent; border-radius: 15px; display: flex; justify-content: center; align-items: center; overflow: hidden; transform: rotateY(90deg) translateZ(110px);">
+                    <img src="https://s3-eu-west-1.amazonaws.com/tpd/logos/67dbd5960f826214bb5a8a1d/0x0.png" alt="Spin Crush Logo" style="width: 100%; height: 100%; object-fit: contain; animation: logoPulse 3s infinite ease-in-out; filter: drop-shadow(0 0 10px rgba(0, 255, 100, 0.7));">
+                </div>
+                <div style="position: absolute; width: 220px; height: 220px; background: transparent; border-radius: 15px; display: flex; justify-content: center; align-items: center; overflow: hidden; transform: rotateY(-90deg) translateZ(110px);">
+                    <img src="https://s3-eu-west-1.amazonaws.com/tpd/logos/67dbd5960f826214bb5a8a1d/0x0.png" alt="Spin Crush Logo" style="width: 100%; height: 100%; object-fit: contain; animation: logoPulse 3s infinite ease-in-out; filter: drop-shadow(0 0 10px rgba(0, 255, 100, 0.7));">
+                </div>
+                <div style="position: absolute; width: 220px; height: 220px; background: transparent; border-radius: 15px; display: flex; justify-content: center; align-items: center; overflow: hidden; transform: rotateX(90deg) translateZ(110px);">
+                    <img src="https://s3-eu-west-1.amazonaws.com/tpd/logos/67dbd5960f826214bb5a8a1d/0x0.png" alt="Spin Crush Logo" style="width: 100%; height: 100%; object-fit: contain; animation: logoPulse 3s infinite ease-in-out; filter: drop-shadow(0 0 10px rgba(0, 255, 100, 0.7));">
+                </div>
+                <div style="position: absolute; width: 220px; height: 220px; background: transparent; border-radius: 15px; display: flex; justify-content: center; align-items: center; overflow: hidden; transform: rotateX(-90deg) translateZ(110px);">
+                    <img src="https://s3-eu-west-1.amazonaws.com/tpd/logos/67dbd5960f826214bb5a8a1d/0x0.png" alt="Spin Crush Logo" style="width: 100%; height: 100%; object-fit: contain; animation: logoPulse 3s infinite ease-in-out; filter: drop-shadow(0 0 10px rgba(0, 255, 100, 0.7));">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section style="text-align: center; padding: 3vh 2em; position: relative; z-index: 1;">
+        <h1 style="margin: 0; font-size: 3em; color: #000;">Spin Crush</h1>
+        <p style="font-size: 1.6em; font-weight: 600; margin-bottom: 1.5em;">
+            Unlock Elite Gaming & Rewards from the Moment You Join！
+        </p>
+        <a href="https://d35xoc2ezi3ki5.cloudfront.net/safe_spincrush.apk" 
+           style="color: white; text-decoration: none; background: linear-gradient(135deg, #22ffaa 0%, #00cc66 50%, #007733 100%); transition: all 0.3s ease; padding: 1em 2em; border-radius: 999px; font-size: 1em; font-weight: bold; border: none; display: inline-block; margin: 1em 0; box-shadow: 0 4px 15px rgba(0, 255, 100, 0.4); text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2); position: relative; overflow: hidden; filter: brightness(1.1);" 
+           download="spincrush.apk">🎁 Join Spin Crush Now</a>
+    </section>
+
+    <section class="section-header">
+        <h3>🎉 Spin Crush Rewards</h3>
+    </section>
+
+    <section class="card-section">
+        <div class="card-scroll-container">
+            <div class="card-scroll-track">
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/59b4be5bb616566.jpg" alt="Welcome Bonus" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Welcome Bonus</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Register now and get free bonus instantly!</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/f67cb32cc11f.jpg" alt="Promo Code" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Promo Code</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Daily free promo codes for all players!</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/f2dbdbb0e2f9c12.jpg" alt="Mystery Bonus" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Mystery Bonus</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Log in regularly to uncover surprise rewards.</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/840b23b0c6a2551.jpg" alt="Login Gift" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Login Gift</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Log in daily and grab your free special gift.</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/cea36768a189fdd.jpg" alt="Lucky Gullak" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Lucky Gullak</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Enjoy nonstop Gullak rewards raining all day!</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/59b4be5bb616566.jpg" alt="Welcome Bonus" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Welcome Bonus</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Register now and get free bonus instantly!</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/f67cb32cc11f.jpg" alt="Promo Code" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Promo Code</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Daily free promo codes for all players!</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/f2dbdbb0e2f9c12.jpg" alt="Mystery Bonus" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Mystery Bonus</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Log in regularly to uncover surprise rewards.</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/840b23b0c6a2551.jpg" alt="Login Gift" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Login Gift</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Log in daily and grab your free special gift.</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/cea36768a189fdd.jpg" alt="Lucky Gullak" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Lucky Gullak</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Enjoy nonstop Gullak rewards raining all day!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-header">
+        <h3>🎰 Popular Slot Games</h3>
+    </section>
+
+    <section class="card-section">
+        <div class="card-scroll-container">
+            <div class="card-scroll-track">
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/a2ffeb1be745374.jpg" alt="Aviator" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Aviator</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Take off to win big! Fly high and cash out at the perfect moment.</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/7c33a6c9234679a.jpg" alt="Power of the Kraken" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Power of the Kraken</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Unleash the sea monster and win massive ocean treasures</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/78010ab5c97ff25.jpg" alt="Jungle Delight" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Jungle Delight</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Explore the wild jungle and unlock fruity surprises with every spin</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/ce096b14008fc56.jpg" alt="Money Coming" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Money Coming</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Watch the money flow with every spin as fortune comes your way</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/1bdf0725e359718.jpg" alt="Wild Paradise" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Wild Paradise</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Step into paradise where wild wins and tropical rewards await you</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/ed0f4adfa22526c.jpg" alt="Super Ace" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Super Ace</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Play classic card-style slots and become the true ace of the game</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/ae2315d1b2ed027.jpg" alt="Aeon Crocodile" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Aeon Crocodile</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Cast your net and catch big rewards with every shot</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/d9ed74361a2c50f.jpg" alt="Coming Soon" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Coming Soon</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">New games are coming soon so stay tuned for the next hit</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/a2ffeb1be745374.jpg" alt="Aviator" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Aviator</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Take off to win big! Fly high and cash out at the perfect moment.</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/7c33a6c9234679a.jpg" alt="Power of the Kraken" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Power of the Kraken</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Unleash the sea monster and win massive ocean treasures</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/78010ab5c97ff25.jpg" alt="Jungle Delight" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Jungle Delight</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Explore the wild jungle and unlock fruity surprises with every spin</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/ce096b14008fc56.jpg" alt="Money Coming" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Money Coming</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Watch the money flow with every spin as fortune comes your way</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/1bdf0725e359718.jpg" alt="Wild Paradise" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Wild Paradise</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Step into paradise where wild wins and tropical rewards await you</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/ed0f4adfa22526c.jpg" alt="Super Ace" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Super Ace</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Play classic card-style slots and become the true ace of the game</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/ae2315d1b2ed027.jpg" alt="Aeon Crocodile" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Aeon Crocodile</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Cast your net and catch big rewards with every shot</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/d9ed74361a2c50f.jpg" alt="Coming Soon" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Coming Soon</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">New games are coming soon so stay tuned for the next hit</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-header">
+        <h3>📜 About Spin Crush</h3>
+    </section>
+
+    <section class="card-section">
+        <div class="card-scroll-container">
+            <div class="card-scroll-track">
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/864e85a550a6dec.jpg" alt="Our Platform" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Our Platform</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Spin Crush offers exciting games, smooth gameplay, and non-stop entertainment for every player.</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/95129a8ddef85bd.jpg" alt="Core Values" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Core Values</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">We prioritize fairness, transparency, and a rewarding experience for all users.</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/433cabce6961973.jpg" alt="Technology" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Technology</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Powered by secure and advanced tech to ensure fast, stable, and seamless play.</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/dec298c9dcc136a.jpg" alt="Trusted" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Trusted</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Millions trust Spin Crush for reliable service, quick payouts, and player-first support.</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/864e85a550a6dec.jpg" alt="Our Platform" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Our Platform</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Spin Crush offers exciting games, smooth gameplay, and non-stop entertainment for every player.</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/95129a8ddef85bd.jpg" alt="Core Values" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Core Values</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">We prioritize fairness, transparency, and a rewarding experience for all users.</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/433cabce6961973.jpg" alt="Technology" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Technology</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Powered by secure and advanced tech to ensure fast, stable, and seamless play.</p>
+                    </div>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://prosafebet.com/uploadfile/202508/dec298c9dcc136a.jpg" alt="Trusted" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                    <div style="padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="margin: 0.5em 0; color: #000; font-size: 1.2em;">Trusted</h3>
+                        <p style="color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 0;">Millions trust Spin Crush for reliable service, quick payouts, and player-first support.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 2em; font-size: 0.8em; background: #f5f5f5;">
+        <p>© 2013 Spin Crush. All rights reserved.</p>
+        <p>Only for users 18+. Please play responsibly.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.card-scroll-container').forEach(container => {
+            container.addEventListener('mouseenter', () => {
+                container.querySelector('.card-scroll-track').style.animationPlayState = 'paused';
+            });
+            container.addEventListener('mouseleave', () => {
+                container.querySelector('.card-scroll-track').style.animationPlayState = 'running';
+            });
+        });
+        
+        const dice = document.querySelector('div[style*="width: 100%; height: 100%; position: relative; transform-style: preserve-3d; animation: rotate 15s infinite linear;"]');
+        const logoContainer = document.querySelector('div[style*="perspective: 1000px; width: 220px; height: 220px; margin: 0 auto 1em; position: relative; animation: pulseScale 3s infinite ease-in-out;"]');
+        logoContainer.addEventListener('mouseenter', () => {
+            dice.style.animationPlayState = 'paused';
+            logoContainer.style.animationPlayState = 'paused';
+        });
+        logoContainer.addEventListener('mouseleave', () => {
+            dice.style.animationPlayState = 'running';
+            logoContainer.style.animationPlayState = 'running';
+        });
+    </script>
+</body>
+</html>
